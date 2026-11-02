@@ -1,12 +1,14 @@
-import { View, Text } from "react-native";
-import { Label } from "@/components/ui/Label";
-import { Input } from "@/components/ui/Input";
+import { loginUser } from "@/api/auth";
 import { Button } from "@/components/ui/Button";
-import { useRouter } from "expo-router";
-import { useAuthStore } from "@/store/auth.store";
-import { useState } from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Input } from "@/components/ui/Input";
+import { Label } from "@/components/ui/Label";
 import Logo from "@/components/ui/Logo";
+import { saveTokens } from "@/services/tokenStorage";
+import { useAuthStore } from "@/store/auth.store";
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import { Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SignIn() {
   const setUser = useAuthStore((state) => state.setUser);
@@ -18,6 +20,27 @@ export default function SignIn() {
 
   const handleForgotPassword = () => router.push("/forgot-password");
   const handleClickSignUp = () => router.push("/sign-up");
+
+  const handleSubmit = async () => {
+    setIsError("");
+    try {
+      if (!email || !password) {
+        return setIsError("Error! Enter your password and email");
+      }
+      setIsLoading(true);
+      const response = await loginUser({ email, password });
+      await saveTokens(response.accessToken, response.refreshToken);
+      setUser(response.user);
+    } catch (error) {
+      if (error instanceof Error) {
+        setIsError(error.message);
+      } else {
+        setIsError("Something went wrong");
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView className="flex-1 px-6 items-center bg-white">
@@ -67,7 +90,9 @@ export default function SignIn() {
           <Button
             disabled={isLoading}
             variant="default"
+            loading={isLoading}
             title="Sign In"
+            onPress={handleSubmit}
           />
 
           {isError && (

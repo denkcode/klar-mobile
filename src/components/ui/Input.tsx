@@ -12,7 +12,7 @@ export function Input({ style, ...props }: InputProps) {
   return (
     <TextInput
       style={[styles.input, style]}
-      placeholderTextColor="івф#9CA3AF"
+      placeholderTextColor="#9CA3AF"
       {...props}
     />
   );
