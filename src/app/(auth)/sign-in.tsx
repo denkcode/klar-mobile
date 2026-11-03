@@ -9,6 +9,8 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { apiErrorMessage } from "@/utils/apiError";
+import { queryClient } from "@/api/queryClient";
 
 export default function SignIn() {
   const setUser = useAuthStore((state) => state.setUser);
@@ -30,13 +32,11 @@ export default function SignIn() {
       setIsLoading(true);
       const response = await loginUser({ email, password });
       await saveTokens(response.accessToken, response.refreshToken);
+      queryClient.clear();
       setUser(response.user);
+      router.replace("/(app)/(tabs)");
     } catch (error) {
-      if (error instanceof Error) {
-        setIsError(error.message);
-      } else {
-        setIsError("Something went wrong");
-      }
+      setIsError(apiErrorMessage(error, "Something went wrong"));
     } finally {
       setIsLoading(false);
     }

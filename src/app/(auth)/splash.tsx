@@ -1,11 +1,11 @@
-import { View, Text } from "react-native";
-import { StyleSheet } from "react-native";
-import { useEffect } from "react";
-import { useRouter } from "expo-router";
-import { colors } from "@/theme/colors";
+import Logo from "@/components/ui/Logo";
+import { restoreSession } from "@/services/session";
 import { AuthBackground } from "@/theme/auth-backgraund";
+import { colors } from "@/theme/colors";
 import { Pacifico_400Regular, useFonts } from "@expo-google-fonts/pacifico";
-import Logo from '@/components/ui/Logo'
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function SplashScreen() {
   const [fontsLoaded] = useFonts({
@@ -16,13 +16,12 @@ export default function SplashScreen() {
 
   useEffect(() => {
     if (!fontsLoaded) return;
-
-    const timer = setTimeout(() => {
-      router.replace("/onboarding");
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [fontsLoaded]);
+    let active = true;
+    restoreSession().then((authenticated) => {
+      if (active) router.replace(authenticated ? "/(app)/(tabs)" : "/(auth)/onboarding");
+    });
+    return () => { active = false; };
+  }, [fontsLoaded, router]);
 
   if (!fontsLoaded) {
     return null;
@@ -37,21 +36,19 @@ export default function SplashScreen() {
       </View>
 
       <View style={styles.bottomContainer}>
-        <Text style={styles.text}>
-          Klar. Because your finances should be
-        </Text>
+        <Text style={styles.text}>Klar. Because your finances should be</Text>
       </View>
     </View>
   );
 }
 const styles = StyleSheet.create({
   bottomContainer: {
-  position: "absolute",
-  bottom: 50,
-  left: 0,
-  right: 0,
-  alignItems: "center",
-},
+    position: "absolute",
+    bottom: 50,
+    left: 0,
+    right: 0,
+    alignItems: "center",
+  },
   centerContainer: {
     flex: 1,
     justifyContent: "center",

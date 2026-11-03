@@ -18,6 +18,16 @@ export type AuthResponse = {
   refreshToken: string;
 };
 
+export type RefreshResponse = {
+  message: string;
+  accessToken: string;
+  refreshToken: string;
+};
+
+export type RefreshRequest = {
+  refreshToken: string;
+};
+
 export type LoginCredentials = {
   password: string;
   email: string;

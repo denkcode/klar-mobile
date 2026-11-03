@@ -1,35 +1,8 @@
 export const colors = {
-  brand: {
-    primary: '#C8EE44',
-    secondary: '#29A073',
-  },
-
-  auth: {
-  background: '#F8FDEB',
-},
-
-  background: {
-    primary: '#FFFFFF',
-    secondary: '#FAFAFA',
-    tertiary: '#F5F5F5',
-  },
-
-  text: {
-    primary: '#1B212D',
-    secondary: '#929EAE',
-    muted: '#78778B',
-    white: '#FFFFFF',
-  },
-
-  status: {
-    success: '#19D076',
-    error: '#E5363D',
-  },
-
-  border: '#F2F2F2',
-
-  common: {
-    white: '#FFFFFF',
-    black: '#000000',
-  },
+  brand: { primary: "#FFD633", secondary: "#8B50F6", purple: "#7C3AED" },
+  background: { primary: "#F7F6F1", secondary: "#FFFFFF", tertiary: "#F0EFEA" },
+  text: { primary: "#171717", secondary: "#738094", muted: "#9299A5", white: "#FFFFFF" },
+  status: { success: "#18A66A", error: "#F04444", expense: "#F04444" },
+  border: "#EEECE6",
+  common: { white: "#FFFFFF", black: "#000000" },
 };
