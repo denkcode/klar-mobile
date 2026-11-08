@@ -1,6 +1,6 @@
-import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 import { User } from "@/types/user";
 
@@ -8,6 +8,8 @@ interface AuthStore {
   user: User | null;
   isAuthenticated: boolean;
   _hasHydrated: boolean;
+  hasCheckedSession: boolean;
+  hasDone: () => void;
 
   setHasHydrated: (value: boolean) => void;
   setUser: (user: User) => void;
@@ -17,12 +19,13 @@ interface AuthStore {
 export const useAuthStore = create<AuthStore>()(
   persist(
     (set) => ({
-      user: null,
+      user: null as User | null,
       isAuthenticated: false,
       _hasHydrated: false,
+      hasCheckedSession: false,
 
-      setHasHydrated: (value) =>
-        set({ _hasHydrated: value }),
+      setHasHydrated: (value) => set({ _hasHydrated: value }),
+      hasDone: () => set({ hasCheckedSession: true }),
 
       setUser: (user) =>
         set({
@@ -39,12 +42,15 @@ export const useAuthStore = create<AuthStore>()(
     {
       name: "auth-storage",
       storage: createJSONStorage(() => AsyncStorage),
-
+      partialize: (state) => ({
+        user: state.user,
+        isAuthenticated: state.isAuthenticated,
+      }),
       onRehydrateStorage: () => {
         return (state) => {
           state?.setHasHydrated(true);
         };
       },
-    }
-  )
+    },
+  ),
 );
