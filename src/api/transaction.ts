@@ -1,16 +1,25 @@
 import apiClient from "@/api/client";
 import { AnalyticsSummary, Summary } from "@/types/summary";
-import { Transaction, TransactionInput } from "@/types/transaction";
+import {
+  Transaction,
+  TransactionCategory,
+  TransactionInput,
+} from "@/types/transaction";
 
 export type TransactionFilters = {
   search?: string;
   type?: "expense" | "income";
+  category?: TransactionCategory;
   page?: number;
   perPage?: number;
 };
 
-export async function getTransactions(filters: TransactionFilters = {}): Promise<Transaction[]> {
-  const { data } = await apiClient.get<Transaction[]>("/api/transactions", { params: filters });
+export async function getTransactions(
+  filters: TransactionFilters = {},
+): Promise<Transaction[]> {
+  const { data } = await apiClient.get<Transaction[]>("/api/transactions", {
+    params: filters,
+  });
   return data;
 }
 
@@ -19,13 +28,24 @@ export async function getTransaction(id: string): Promise<Transaction> {
   return data;
 }
 
-export async function createTransaction(input: TransactionInput): Promise<Transaction> {
-  const { data } = await apiClient.post<Transaction>("/api/transactions", input);
+export async function createTransaction(
+  input: TransactionInput,
+): Promise<Transaction> {
+  const { data } = await apiClient.post<Transaction>(
+    "/api/transactions",
+    input,
+  );
   return data;
 }
 
-export async function updateTransaction(id: string, input: TransactionInput): Promise<Transaction> {
-  const { data } = await apiClient.patch<Transaction>(`/api/transactions/${id}`, input);
+export async function updateTransaction(
+  id: string,
+  input: TransactionInput,
+): Promise<Transaction> {
+  const { data } = await apiClient.patch<Transaction>(
+    `/api/transactions/${id}`,
+    input,
+  );
   return data;
 }
 
@@ -39,6 +59,8 @@ export async function getSummary(): Promise<Summary> {
 }
 
 export async function getAnalytics(): Promise<AnalyticsSummary> {
-  const { data } = await apiClient.get<AnalyticsSummary>("/api/transactions/analytics");
+  const { data } = await apiClient.get<AnalyticsSummary>(
+    "/api/transactions/analytics",
+  );
   return data;
 }
