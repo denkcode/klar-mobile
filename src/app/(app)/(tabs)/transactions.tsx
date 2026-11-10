@@ -11,7 +11,7 @@ import {
 } from "@/types/transaction";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { FlatList, Pressable, Text, View } from "react-native";
+import { FlatList, Pressable, SafeAreaView, Text, View } from "react-native";
 
 export default function TransactionsScreen() {
   const router = useRouter();
@@ -36,7 +36,9 @@ export default function TransactionsScreen() {
   });
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background.primary }}>
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: colors.background.primary }}
+    >
       <FlatList
         data={query.data}
         keyExtractor={(item) => item._id}
@@ -177,6 +179,6 @@ export default function TransactionsScreen() {
           </View>
         }
       />
-    </View>
+    </SafeAreaView>
   );
 }
